@@ -1,0 +1,478 @@
+/* ===== ページ全体 ===== */
+/* 遠い席からでも読めるように、文字を大きくしてあるよ */
+body {
+  max-width: 1200px;     /* 横に広がりすぎないようにする */
+  margin: 0 auto;        /* 画面のまんなかに置く */
+  padding: 20px 30px;    /* 画面のふちとのすきま */
+  font-size: 32px;       /* ふつうの文字を大きく */
+  text-align: center;    /* 文字をまんなかにそろえる */
+}
+
+h1 { font-size: 72px; margin: 10px 0; }
+h2 { font-size: 52px; margin: 10px 0; }
+p  { margin: 12px 0; }
+
+/* 小さめの補足の文字（それでも読める大きさにしてある） */
+.small {
+  font-size: 26px;
+  color: #555;           /* 少しうすいグレー */
+}
+
+/* ===== 指示やお知らせの箱 ===== */
+.placeNote {
+  margin: 20px auto;
+  padding: 24px;
+  max-width: 1000px;
+  background: #e3f2fd;   /* うすい水色 */
+  border-radius: 16px;
+  font-size: 34px;
+}
+
+/* ===== 画面の切りかえ ===== */
+/* 画面はふだんかくしておく */
+.screen {
+  display: none;
+}
+/* active の名札がついた画面だけ見せる */
+.screen.active {
+  display: block;
+}
+
+/* ===== ボタン ===== */
+button {
+  font-size: 40px;        /* 文字を大きく */
+  padding: 14px 56px;     /* ボタンの中のすきま（ボタンが大きくなる） */
+  margin: 10px 12px;
+  border: none;           /* ふちの線を消す */
+  border-radius: 16px;    /* かどを丸くする */
+  background: #ff7043;    /* オレンジのボタン */
+  color: #fff;            /* 白い文字 */
+  cursor: pointer;        /* マウスを乗せると指のマークになる */
+}
+button:hover {
+  background: #e64a19;    /* マウスを乗せると少しこい色に */
+}
+button:disabled {
+  background: #aaa;       /* おせないときはグレー */
+  cursor: default;
+}
+/* 目立たなくていい、サブのボタン（グレーがかった青） */
+.subButton {
+  font-size: 30px;
+  padding: 14px 36px;
+  background: #78909c;
+}
+.subButton:hover {
+  background: #546e7a;
+}
+
+/* ===== 人数・名前の入力 ===== */
+select,
+input {
+  font-size: 32px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 2px solid #ccc;
+}
+
+/* 名前の入力らんを、たてにならべる */
+.nameInput {
+  display: block;
+  margin: 12px auto;     /* まんなかに置く */
+  width: 420px;
+}
+
+/* ===== お題 ===== */
+/* 何問目か と お題の大きな絵文字 は、場所をへらすために1行にならべる */
+#roundNumber,
+#roundEmoji {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 14px;
+}
+#roundNumber {
+  font-size: 34px;
+  color: #555;           /* うすいグレー */
+}
+#roundEmoji {
+  font-size: 76px;       /* 大きな絵文字 */
+  line-height: 1.1;
+}
+#roundEmoji img {
+  display: block;
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 4px 0 #50332b18);
+}
+
+/* お題のタイトル */
+#roundTitle {
+  font-size: 46px;
+}
+
+/* 何を言えばいいか（いちばん目立たせる） */
+#roundLine {
+  margin: 16px auto;
+  padding: 18px 30px;
+  max-width: 1100px;
+  font-size: 64px;        /* とても大きく */
+  font-weight: bold;      /* 太く */
+  line-height: 1.3;
+  background: #fff8e1;    /* うすい黄色 */
+  border: 6px solid #ff7043;   /* オレンジのふち */
+  border-radius: 24px;
+}
+
+/* 言い方の補足（ないときは、場所もとらない） */
+#roundNote {
+  margin: 8px 0;
+  font-size: 36px;
+  font-weight: bold;
+  color: #555;
+}
+#roundNote:empty {
+  display: none;
+}
+
+/* 「○○さんの番！」を目立たせる */
+#turnText {
+  font-size: 50px;
+  font-weight: bold;
+  color: #e64a19;
+  margin: 4px 0;
+}
+
+/* 「あと○秒」など */
+#measureText {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+/* 声のテストの「聞こえたかどうか」 */
+#checkText {
+  margin: 24px 0 8px;
+  font-size: 44px;
+  font-weight: bold;
+  color: #777;
+}
+/* 声が聞こえたら、緑にする */
+#checkText.ok {
+  color: #2e7d32;
+}
+
+/* ===== 音量バー ===== */
+.meter {
+  position: relative;    /* 目標の線を、この中の好きな位置に置けるようにする */
+  width: 100%;           /* よこはばいっぱい */
+  height: 50px;
+  background: #eee;      /* うすいグレー */
+  border-radius: 25px;
+  overflow: hidden;      /* はみ出したぶんはかくす */
+}
+.bar {
+  width: 0%;              /* さいしょは空っぽ */
+  height: 100%;
+  background: #ff7043;    /* オレンジ */
+  transition: width 0.1s; /* なめらかにのびちぢみ */
+}
+
+/* 目標の大きさを表す黒い線 */
+.targetLine {
+  position: absolute;     /* バーの上に重ねて置く */
+  top: 0;
+  bottom: 0;              /* 上から下まで、たてにのばす */
+  width: 6px;             /* 線の太さ */
+  background: #333;       /* 黒っぽい色 */
+  /* 左からの位置（left）はプログラムが目標の数字にあわせて決める */
+}
+
+/* ===== 順位のリスト ===== */
+.rankList {
+  list-style: none;       /* 点（・）を消す */
+  padding: 0;
+  max-width: 1000px;
+  margin: 20px auto;      /* まんなかに置く */
+}
+.rankList li {
+  padding: 9px 24px;
+  margin-bottom: 8px;
+  background: #fff3e0;    /* うすいオレンジの帯 */
+  border-radius: 12px;
+  font-size: 36px;
+  text-align: left;       /* リストの中は左よせ */
+}
+/* さいごのメッセージを、大きく太く目立たせる */
+#closingMessage {
+  margin-top: 30px;
+  font-size: 48px;        /* 文字を大きく */
+  font-weight: bold;      /* 文字を太く */
+  color: #e64a19;         /* こいオレンジ */
+}
+
+/* ===== tomo. のウェブページとそろえるデザイン ===== */
+:root {
+  --tomo-cream: #fff9e9;
+  --tomo-brown: #50332b;
+  --tomo-pink: #ff70b4;
+  --tomo-orange: #ff9849;
+  --tomo-yellow: #edff43;
+  --tomo-red: #f04443;
+}
+
+body {
+  max-width: 1120px;
+  background: var(--tomo-cream);
+  color: var(--tomo-brown);
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-weight: 600;
+  line-height: 1.85;
+}
+
+.gameBrand {
+  display: flex;
+  align-items: center;
+  height: 62px;
+  margin: -20px -30px 20px;
+  padding: 8px 5%;
+  background: var(--tomo-cream);
+  border-bottom: 2px solid var(--tomo-brown);
+  text-align: left;
+}
+.brand {
+  font-size: 32px;
+  font-weight: 950;
+  line-height: 1.2;
+  letter-spacing: -2px;
+}
+.brand span {
+  margin-left: 3px;
+  color: var(--tomo-pink);
+}
+
+button {
+  border: 2px solid var(--tomo-brown);
+  border-radius: 60px;
+  background: var(--tomo-yellow);
+  color: var(--tomo-brown);
+  font-weight: 900;
+  box-shadow: 0 4px 0 var(--tomo-brown);
+}
+button:hover {
+  background: var(--tomo-yellow);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 var(--tomo-brown);
+}
+button:disabled {
+  border-color: #777;
+  background: #aaa;
+  box-shadow: 0 4px 0 #777;
+  color: #fff;
+}
+.subButton {
+  background: var(--tomo-pink);
+  color: var(--tomo-brown);
+}
+.subButton:hover {
+  background: var(--tomo-pink);
+}
+
+.placeNote,
+.targetSetting {
+  border: 2px solid var(--tomo-brown);
+  background: #fff;
+  box-shadow: 0 5px 0 var(--tomo-brown);
+}
+.targetSetting {
+  max-width: 700px;
+  margin: 18px auto;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #f7f7f1;
+}
+.targetSetting label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+#targetLevel {
+  width: 100%;
+  padding: 0;
+  accent-color: #ff7043;
+  box-shadow: none;
+}
+
+select,
+input {
+  border: 2px solid var(--tomo-brown);
+  background: #fff;
+  color: var(--tomo-brown);
+  box-shadow: 0 3px 0 var(--tomo-brown);
+}
+
+.mascotRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 180px;
+  margin: 10px auto 15px;
+  gap: 4%;
+}
+.mascotRow img {
+  width: 30%;
+  max-width: 180px;
+  height: 180px;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 5px 0 #50332b18);
+}
+.mascotRow img:nth-child(1) { transform: rotate(-5deg); }
+.mascotRow img:nth-child(2) { height: 170px; transform: translateY(4px); }
+.mascotRow img:nth-child(3) { transform: rotate(5deg); }
+
+#roundLine {
+  border: 2px solid var(--tomo-brown);
+  background: #fff;
+  box-shadow: 0 5px 0 var(--tomo-brown);
+  color: var(--tomo-brown);
+}
+#turnText { color: var(--tomo-red); }
+.meter {
+  border: 2px solid var(--tomo-brown);
+  background: #fff;
+}
+.bar { background: var(--tomo-pink); }
+.targetLine { width: 5px; background: var(--tomo-brown); }
+.rankList li {
+  border: 2px solid var(--tomo-brown);
+  background: #fff;
+  box-shadow: 0 3px 0 var(--tomo-brown);
+}
+#closingMessage { color: var(--tomo-red); }
+
+/* ===== 最終結果をかわいく ===== */
+#finalScreen {
+  position: relative;
+  overflow: hidden;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 28px 24px 36px;
+  border: 3px solid var(--tomo-brown);
+  border-radius: 40px 40px 28px 28px;
+  background: linear-gradient(180deg, #fff 0 58%, #fff3ce 58%);
+  box-shadow: 0 8px 0 var(--tomo-brown);
+}
+.finalDecor {
+  display: flex;
+  justify-content: space-between;
+  max-width: 420px;
+  margin: -8px auto -46px;
+  font-size: 44px;
+}
+.finalMascots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 150px;
+  margin: 8px auto;
+  gap: 2%;
+}
+.finalMascots img {
+  width: 29%;
+  max-width: 170px;
+  height: 150px;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 5px 0 #50332b18);
+}
+.finalMascots img:nth-child(1) {
+  transform: rotate(-7deg);
+}
+.finalMascots img:nth-child(2) {
+  height: 145px;
+  z-index: 2;
+}
+.finalMascots img:nth-child(3) {
+  transform: rotate(7deg);
+}
+#finalScreen .rankList li {
+  border-radius: 24px;
+  background: #fff;
+  text-align: center;
+  font-weight: 900;
+}
+#finalScreen .rankList li:first-child {
+  background: #edff43;
+}
+#finalScreen #finalTargetText {
+  background: #cdeaff;
+  border-radius: 24px;
+}
+#finalScreen #closingMessage {
+  margin: 20px auto 10px;
+  color: var(--tomo-pink);
+  text-shadow: 2px 2px 0 #fff;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+    font-size: 18px;
+  }
+  h1 { font-size: 38px; }
+  h2 { font-size: 28px; }
+  .small { font-size: 16px; }
+  .placeNote { padding: 14px 12px; font-size: 20px; }
+  button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 12px 16px;
+    font-size: 24px;
+  }
+  .subButton { font-size: 20px; padding: 12px 16px; }
+  select,
+  input { font-size: 20px; }
+  .nameInput { width: min(420px, 100%); }
+  #roundNumber { font-size: 20px; }
+  #roundEmoji { font-size: 48px; }
+  #roundEmoji img {
+    width: 120px;
+    height: 120px;
+  }
+  #roundTitle { font-size: 28px; }
+  #roundLine { padding: 12px; font-size: 36px; }
+  #roundNote { font-size: 20px; }
+  #turnText { font-size: 30px; }
+  #measureText { font-size: 24px; }
+  #checkText { font-size: 24px; }
+  .meter { height: 36px; }
+  .targetSetting { padding: 10px 12px; }
+  .rankList li { padding: 8px 12px; font-size: 22px; }
+  #closingMessage { font-size: 30px; }
+  .gameBrand {
+    height: 54px;
+    margin: -12px -12px 12px;
+  }
+  .mascotRow { height: 130px; }
+  .mascotRow img { max-width: 120px; height: 130px; }
+  .mascotRow img:nth-child(2) { height: 125px; }
+  #finalScreen {
+    padding: 20px 12px 24px;
+    border-radius: 28px;
+  }
+  .finalDecor {
+    margin-bottom: -14px;
+    font-size: 30px;
+  }
+  .finalMascots {
+    height: 110px;
+  }
+  .finalMascots img {
+    height: 110px;
+  }
+  .finalMascots img:nth-child(2) {
+    height: 105px;
+  }
+}

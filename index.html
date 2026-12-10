@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>声だしゲーム</title>
+  <!-- ゲームの見た目のルールを読みこむよ -->
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <header class="gameBrand">
+    <div class="brand">ミミヨリ</div>
+  </header>
+  <!-- ===== 画面1：だれが遊ぶかを決める ===== -->
+  <!-- class="screen" がついたものは「画面」。active がついた画面だけが見える -->
+  <section id="setupScreen" class="screen active">
+    <!-- タイトル（ほかの画面では、場所をあけるために出さない） -->
+    <h1>🎤 声だしゲーム</h1>
+    <p>お題にあわせて声を出そう！</p>
+    <div class="mascotRow" aria-label="tomoのキャラクター">
+      <img src="characters/きくお.png" alt="">
+      <img src="characters/赤.png" alt="">
+      <img src="characters/緑.png" alt="">
+    </div>
+
+    <!-- スマートフォンを置く場所の指示 -->
+    <div class="placeNote">
+      📍 スマートフォンは、話し合いのテーブルの<strong>いちばん遠い席</strong>に置いてください<br>
+      <span class="small">いちばん遠い人に聞こえる声なら、みんなに聞こえる声です</span>
+    </div>
+
+    <h2>だれが遊ぶ？</h2>
+
+    <!-- 何人で遊ぶかをえらぶ -->
+    <label>
+      人数：
+      <select id="playerCount">
+        <option value="2">2人</option>
+        <option value="3">3人</option>
+        <option value="4">4人</option>
+        <option value="5" selected>5人</option>
+        <option value="6">6人</option>
+        <option value="7">7人</option>
+        <option value="8">8人</option>
+        <option value="9">9人</option>
+        <option value="10">10人</option>
+      </select>
+    </label>
+
+    <!-- 名前を入れる場所（人数にあわせて、プログラムが自動でつくる） -->
+    <div id="nameInputs"></div>
+
+    <!-- このボタンでゲームがはじまる -->
+    <button id="gameStartBtn">ゲームスタート！</button>
+
+    <!-- うまくいかなかったときのお知らせを出す場所 -->
+    <p id="setupMessage"></p>
+  </section>
+
+  <!-- ===== 画面2：まわりの音をはかる ===== -->
+  <section id="calibrateScreen" class="screen">
+    <h2>準備中…</h2>
+    <p>みんな、ちょっとだけだまっていてね（まわりの音をはかっています）</p>
+  </section>
+
+  <!-- ===== 画面3：声がちゃんとはかれるか、たしかめる ===== -->
+  <section id="checkScreen" class="screen">
+    <h2>🎙️ 声のテスト</h2>
+    <p>だれか、ふつうの声で「あー」と言ってみてね</p>
+
+    <!-- いまの声の大きさを見せるバー（あそぶ画面と同じ。黒い線が目標の大きさ） -->
+    <div class="meter">
+      <div class="bar"></div>
+      <div class="targetLine"></div>
+    </div>
+    <p class="targetLabel small"></p>
+
+    <!-- 基準の音量を自分たちで変更する -->
+    <div class="targetSetting">
+      <label for="targetLevel">基準の音量：<strong id="targetValue">20</strong></label>
+      <input id="targetLevel" type="range" min="5" max="100" value="20" step="1">
+    </div>
+
+    <!-- 声が聞こえているかどうかを出す場所 -->
+    <p id="checkText"></p>
+
+    <!-- 声が聞こえるまでは、おせない -->
+    <button id="checkOkBtn" disabled>ゲームをはじめる！</button>
+    <!-- 声が聞こえないときは、もう一度まわりの音をはかり直せる -->
+    <button id="recalibrateBtn" class="subButton">もう一度、まわりの音をはかる</button>
+  </section>
+
+  <!-- ===== 画面4：お題に答える ===== -->
+  <section id="playScreen" class="screen">
+    <!-- 「お題 1 / 3」のように、何問目かを見せる -->
+    <p id="roundNumber"></p>
+    <!-- お題の大きな絵文字 -->
+    <div id="roundEmoji"></div>
+    <!-- お題のタイトル -->
+    <h2 id="roundTitle"></h2>
+    <!-- 何を言えばいいか（いちばん大きく、目立つ箱で見せる） -->
+    <p id="roundLine"></p>
+    <!-- 言い方の補足（ないお題では、なにも出ない） -->
+    <p id="roundNote"></p>
+
+    <!-- 「○○さんの番！」を出す場所 -->
+    <p id="turnText"></p>
+
+    <!-- このボタンをおすと、声をはかりはじめる -->
+    <button id="measureBtn">はかる！</button>
+
+    <!-- 「あと○秒」や、前の人の結果を出す場所 -->
+    <p id="measureText"></p>
+
+    <!-- いまの声の大きさを見せるバー。黒い線が目標の大きさ -->
+    <div class="meter">
+      <div class="bar"></div>
+      <div class="targetLine"></div>
+    </div>
+    <!-- 黒い線の説明（数字はプログラムが入れる） -->
+    <p class="targetLabel small"></p>
+
+    <!-- スマートフォンを置く場所の指示（プレイ中もわすれないように） -->
+    <p class="small">📍 スマートフォンはテーブルのいちばん遠い席に置いたままにしてね</p>
+  </section>
+
+  <!-- ===== 画面5：お題ごとの結果 ===== -->
+  <section id="roundResultScreen" class="screen">
+    <h2>このお題の結果</h2>
+    <ul id="roundResultList" class="rankList"></ul>
+    <button id="nextRoundBtn">次のお題へ</button>
+  </section>
+
+  <!-- ===== 画面6：最終結果 ===== -->
+  <section id="finalScreen" class="screen">
+    <div class="finalDecor" aria-hidden="true">
+      <span>🎉</span><span>🎉</span>
+    </div>
+    <h2>最終結果</h2>
+    <div class="finalMascots" aria-label="tomoのキャラクター">
+      <img src="characters/きくお.png" alt="">
+      <img src="characters/赤.png" alt="">
+      <img src="characters/緑.png" alt="">
+    </div>
+    <ul id="finalList" class="rankList"></ul>
+    <!-- 話し合いの目標の声の大きさ（数字はプログラムが入れる） -->
+    <div id="finalTargetText" class="placeNote"></div>
+    <!-- さいごに、みんなへのメッセージを大きく出す -->
+    <p id="closingMessage">👂 声が小さい人が話すときは、みんな耳をかたむけよう！！</p>
+    <button id="againBtn">もう一度あそぶ</button>
+  </section>
+
+  <!-- ゲームの動きのルールを読みこむよ（いちばん最後に書く） -->
+  <script src="game.js"></script>
+</body>
+</html>
